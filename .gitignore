@@ -1,0 +1,22 @@
+# Secrets
+*.pem
+*.key
+
+# Python
+.env/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+Icon?
+
+# Logs written by MuJoCo
+MUJOCO_LOG.TXT
+
+# Too large for GitHub: every individual's policy (per-generation champions are kept)
+experiments/*/_policies/
+experiments/run26_champion.gif
+
+# Personal study notes
+experiments/dissertation_figures/companion.html

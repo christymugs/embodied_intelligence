@@ -84,7 +84,7 @@ class LearnabilityResult:
 
 
 def compute_learnability(timesteps, returns, threshold: float | None = None,
-                         threshold_frac: float = 0.6) -> LearnabilityResult:
+                        threshold_frac: float = 0.6) -> LearnabilityResult:
     t = np.asarray(timesteps, dtype=float)
     r = np.asarray(returns, dtype=float)
     if t.size == 0:
@@ -92,17 +92,13 @@ def compute_learnability(timesteps, returns, threshold: float | None = None,
 
     budget = float(t[-1]) if t[-1] > 0 else 1.0
 
-    # Gain over this body's OWN untrained starting point, not raw return level
-    # (see module docstring for why) -- floored so a catastrophic start can't
-    # buy artificial "room to gain" (see UNTRAINED_BASELINE_FLOOR above).
+    # Measure improvement from the morphology's own starting point.
     baseline = max(r[0], UNTRAINED_BASELINE_FLOOR)
     gain = r - baseline
 
-    # Average gain over training (area under the gain curve / budget).
     auc = float(_trapz(gain, t) / budget) if t.size > 1 else float(gain[-1])
     final = float(r[-1])
 
-    # Default threshold: a fraction of the best GAIN this body ever achieved.
     if threshold is None:
         threshold = threshold_frac * float(np.max(gain))
 
@@ -111,7 +107,7 @@ def compute_learnability(timesteps, returns, threshold: float | None = None,
         stt = float(t[crossed[0]])
         reached = True
     else:
-        stt = budget  # never reached within budget
+        stt = budget
         reached = False
 
     return LearnabilityResult(

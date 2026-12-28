@@ -1,0 +1,27 @@
+17:02:29  INFO   ================================================================
+17:02:29  INFO   Learnability-driven morphology evolution
+17:02:29  INFO     population=24  generations=5  metric=auc  eval_seeds=3
+17:02:29  INFO     inner: algo=ppo  lifetime_steps=500000  eval_every=5000  horizon=2500
+17:02:29  INFO     workers=8  seed=0  out=experiments/run23
+17:02:29  INFO   ================================================================
+17:02:29  INFO   gen 0: evaluating 24/24 individuals (8 workers)
+Evolving for learnability (metric=auc) -> experiments/run23
+17:22:39  INFO   gen 0 done | best 2.600 (id=0, 2 limbs) | mean -4.497 | worst -12.522 | invalid 0 | 1210.9s
+17:22:39  INFO     ~20.2 min/gen, est. 80.7 min remaining
+17:22:39  INFO   gen 1: evaluating 22/24 individuals (8 workers)
+17:43:03  INFO   gen 1 done | best 3.950 (id=40, 3 limbs) | mean -0.960 | worst -6.952 | invalid 3 | 1223.5s
+17:43:03  INFO     ~20.3 min/gen, est. 60.9 min remaining
+17:43:03  INFO   gen 2: evaluating 22/24 individuals (8 workers)
+18:08:05  INFO   gen 2 done | best 11.851 (id=59, 6 limbs) | mean 0.833 | worst -6.802 | invalid 0 | 1501.5s
+18:08:05  INFO     ~21.9 min/gen, est. 43.7 min remaining
+18:08:05  INFO   gen 3: evaluating 22/24 individuals (8 workers)
+18:33:05  INFO   gen 3 done | best 11.851 (id=59, 6 limbs) | mean 0.009 | worst -7.500 | invalid 0 | 1500.5s
+18:33:05  INFO     ~22.7 min/gen, est. 22.7 min remaining
+18:33:05  INFO   gen 4: evaluating 22/24 individuals (8 workers)
+18:59:00  INFO   gen 4 done | best 17.621 (id=97, 9 limbs) | mean -0.149 | worst -73.854 | invalid 0 | 1554.9s
+18:59:01  INFO   ================================================================
+18:59:01  INFO   Finished 5 generations in 116.5 min. Best fitness 17.621 (9 limbs).
+18:59:01  INFO   Artifacts: run.log, generation_stats.csv, history.json, and per generation gen*_best.xml + gen*_best_genome.pkl + gen*_best_policy.zip in experiments/run23
+
+Best body: 9 limbs, depth 3, fitness 17.621
+Artifacts in experiments/run23/  (per-gen best XML + history.json)

@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mujoco model="robot_model">
+  <worldbody>
+    <light name="light" pos="0 -3 10" dir="0 0.5 -1" diffuse=".8 .8 .8" specular="0.1 0.1 0.1"/>
+    <geom name="floor" type="plane" size="10.0 10.0 0.1" pos="0 0 0" rgba="0.8 0.8 1 1" contype="2" conaffinity="1"/>
+    <body name="limb0" pos="0 0 0">
+      <geom name="limb0_geom" type="capsule" fromto="0 0 0 0 0 0.2890506055756661" size="0.07014950241589658" density="864.8817102295977" rgba="0.85 0.25 0.2 1" contype="1" conaffinity="2"/>
+      <site type="sphere" size="0.01" name="limb0_site0" pos="-0.08014500235736617 0.08014500235736617 0.08836357750208931" quat="0.7071067811865476 -0.5 -0.4999999999999999 0.0"/>
+      <site type="sphere" size="0.01" name="limb0_site1" pos="6.304554435132307e-18 0.10296118749539514 0.23347625585864093" quat="0.7071067811865476 -0.7071067811865475 4.329780281177466e-17 0.0"/>
+      <site type="sphere" size="0.01" name="limb0_site2" pos="-1.910232254355808e-17 -0.10398820055359559 0.23347625585864093" quat="0.7071067811865476 0.7071067811865475 -1.2989340843532398e-16 0.0"/>
+      <site type="sphere" size="0.01" name="limb0_site3" pos="6.367440847852693e-18 0.10398820055359559 0.23347625585864093" quat="0.7071067811865476 -0.7071067811865475 4.329780281177466e-17 0.0"/>
+      <site type="sphere" size="0.01" name="limb0_site4" pos="-1.891366330539692e-17 -0.10296118749539514 0.23347625585864093" quat="0.7071067811865476 0.7071067811865475 -1.2989340843532398e-16 0.0"/>
+      <freejoint name="limb0_root"/>
+      <body name="limb1" pos="-0.08014500235736617 0.08014500235736617 0.08836357750208931" quat="0.7071067811865476 -0.5 -0.4999999999999999 0.0">
+        <geom name="limb1_geom" type="capsule" fromto="0 0 0 0 0 0.19097683992781483" size="0.039192646874314334" density="996.6154903061095" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+        <site type="sphere" size="0.01" name="limb1_site0" pos="-0.044683949125954546 0.04468394912595455 0.11583958027780455" quat="0.7071067811865476 -0.5 -0.4999999999999999 0.0"/>
+        <site type="sphere" size="0.01" name="limb1_site1" pos="0.06434080937437416 -0.0643408093743742 0.01451204000286475" quat="0.7071067811865476 0.5000000000000001 0.49999999999999983 0.0"/>
+        <site type="sphere" size="0.01" name="limb1_site2" pos="-0.06815382149267438 0.06815382149267452 0.01451204000286475" quat="0.7071067811865476 -0.5000000000000004 -0.49999999999999944 0.0"/>
+        <site type="sphere" size="0.01" name="limb1_site3" pos="0.06815382149267438 -0.06815382149267453 0.01451204000286475" quat="0.7071067811865476 0.5000000000000006 0.49999999999999944 0.0"/>
+        <site type="sphere" size="0.01" name="limb1_site4" pos="-0.06815382149267438 0.06815382149267452 0.01451204000286475" quat="0.7071067811865476 -0.5000000000000004 -0.49999999999999944 0.0"/>
+        <body name="limb2" pos="-0.044683949125954546 0.04468394912595455 0.11583958027780455" quat="0.7071067811865476 -0.5 -0.4999999999999999 0.0">
+          <geom name="limb2_geom" type="capsule" fromto="0 0 0 0 0 0.4552234025144874" size="0.02" density="815.3897230967087" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+          <joint name="joint_limb1_limb2_0" type="hinge" axis="0 0 1" range="-41.02223587447662 41.02223587447662" damping="0.21453156979005075"/>
+        </body>
+        <body name="limb3" pos="0.06434080937437416 -0.0643408093743742 0.01451204000286475" quat="0.7071067811865476 0.5000000000000001 0.49999999999999983 0.0">
+          <geom name="limb3_geom" type="capsule" fromto="0 0 0 0 0 0.4756664342530764" size="0.04779899835698759" density="917.593516545203" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+          <joint name="joint_limb1_limb3_0" type="hinge" axis="0 1 0" range="-98.57098664462482 98.57098664462482" damping="1.0430021700228276"/>
+        </body>
+        <body name="limb4" pos="-0.06815382149267438 0.06815382149267452 0.01451204000286475" quat="0.7071067811865476 -0.5000000000000004 -0.49999999999999944 0.0">
+          <geom name="limb4_geom" type="capsule" fromto="0 0 0 0 0 0.4679540505892925" size="0.05319141180818081" density="818.8761915784523" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+          <joint name="joint_limb1_limb4_0" type="hinge" axis="0 1 0" range="-98.57098664462482 98.57098664462482" damping="1.1515364022576546"/>
+        </body>
+        <body name="limb5" pos="0.06815382149267438 -0.06815382149267453 0.01451204000286475" quat="0.7071067811865476 0.5000000000000006 0.49999999999999944 0.0">
+          <geom name="limb5_geom" type="capsule" fromto="0 0 0 0 0 0.4679540505892925" size="0.05319141180818081" density="818.8761915784523" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+          <joint name="joint_limb1_limb5_0" type="hinge" axis="0 1 0" range="-109.93037038957833 109.93037038957833" damping="1.3965985773537481"/>
+        </body>
+        <body name="limb6" pos="-0.06815382149267438 0.06815382149267452 0.01451204000286475" quat="0.7071067811865476 -0.5000000000000004 -0.49999999999999944 0.0">
+          <geom name="limb6_geom" type="capsule" fromto="0 0 0 0 0 0.4679540505892925" size="0.05319141180818081" density="818.8761915784523" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+          <joint name="joint_limb1_limb6_0" type="hinge" axis="0 1 0" range="-109.93037038957833 109.93037038957833" damping="1.3965985773537481"/>
+        </body>
+        <joint name="joint_limb0_limb1_0" type="hinge" axis="0 1 0" range="-88.38974970129003 88.38974970129003" damping="7.773664277110026"/>
+      </body>
+      <body name="limb7" pos="6.304554435132307e-18 0.10296118749539514 0.23347625585864093" quat="0.7071067811865476 -0.7071067811865475 4.329780281177466e-17 0.0">
+        <geom name="limb7_geom" type="capsule" fromto="0 0 0 0 0 0.4199882890367248" size="0.028811685079498554" density="1045.4763959279242" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+        <joint name="joint_limb0_limb7_0" type="hinge" axis="0 0 1" range="-105.52591123394195 105.52591123394195" damping="0.32613512713898624"/>
+      </body>
+      <body name="limb8" pos="-1.910232254355808e-17 -0.10398820055359559 0.23347625585864093" quat="0.7071067811865476 0.7071067811865475 -1.2989340843532398e-16 0.0">
+        <geom name="limb8_geom" type="capsule" fromto="0 0 0 0 0 0.3696637289444168" size="0.029838698137698995" density="1159.7724248053323" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+        <joint name="joint_limb0_limb8_0" type="hinge" axis="0 0 1" range="-105.780057180878 105.780057180878" damping="0.41742348018540587"/>
+      </body>
+      <body name="limb9" pos="6.367440847852693e-18 0.10398820055359559 0.23347625585864093" quat="0.7071067811865476 -0.7071067811865475 4.329780281177466e-17 0.0">
+        <geom name="limb9_geom" type="capsule" fromto="0 0 0 0 0 0.3696637289444168" size="0.029838698137698995" density="1159.7724248053323" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+        <joint name="joint_limb0_limb9_0" type="hinge" axis="0 0 1" range="-120.0 120.0" damping="0.5521543787854082"/>
+      </body>
+      <body name="limb10" pos="-1.891366330539692e-17 -0.10296118749539514 0.23347625585864093" quat="0.7071067811865476 0.7071067811865475 -1.2989340843532398e-16 0.0">
+        <geom name="limb10_geom" type="capsule" fromto="0 0 0 0 0 0.4199882890367248" size="0.028811685079498554" density="1045.4763959279242" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="2"/>
+        <joint name="joint_limb0_limb10_0" type="hinge" axis="0 0 1" range="-105.52591123394195 105.52591123394195" damping="0.32613512713898624"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="position_actuator_joint_limb0_limb1_0" joint="joint_limb0_limb1_0" gear="1.4647383221170887" inheritrange="1" forcerange="-84.91525520680533 84.91525520680533" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb1_limb2_0" joint="joint_limb1_limb2_0" gear="1.3903307079951468" inheritrange="1" forcerange="-2.4688407563050054 2.4688407563050054" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb1_limb3_0" joint="joint_limb1_limb3_0" gear="0.9394803691575047" inheritrange="1" forcerange="-17.763047816880437 17.763047816880437" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb1_limb4_0" joint="joint_limb1_limb4_0" gear="0.9394803691575047" inheritrange="1" forcerange="-19.611460804279538 19.611460804279538" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb1_limb5_0" joint="joint_limb1_limb5_0" gear="1.1394142160375837" inheritrange="1" forcerange="-19.611460804279538 19.611460804279538" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb1_limb6_0" joint="joint_limb1_limb6_0" gear="1.1394142160375837" inheritrange="1" forcerange="-19.611460804279538 19.611460804279538" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb0_limb7_0" joint="joint_limb0_limb7_0" gear="0.8350218862287039" inheritrange="1" forcerange="-6.249132053042475 6.249132053042475" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb0_limb8_0" joint="joint_limb0_limb8_0" gear="1.0056457112685617" inheritrange="1" forcerange="-6.6412809283913905 6.6412809283913905" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb0_limb9_0" joint="joint_limb0_limb9_0" gear="1.3302358620005494" inheritrange="1" forcerange="-6.6412809283913905 6.6412809283913905" forcelimited="true" kp="100.0"/>
+    <position name="position_actuator_joint_limb0_limb10_0" joint="joint_limb0_limb10_0" gear="0.8350218862287039" inheritrange="1" forcerange="-6.249132053042475 6.249132053042475" forcelimited="true" kp="100.0"/>
+  </actuator>
+  <contact>
+    <pair geom1="limb0_geom" geom2="limb1_geom"/>
+    <pair geom1="limb1_geom" geom2="limb2_geom"/>
+    <pair geom1="limb1_geom" geom2="limb3_geom"/>
+    <pair geom1="limb1_geom" geom2="limb4_geom"/>
+    <pair geom1="limb1_geom" geom2="limb5_geom"/>
+    <pair geom1="limb1_geom" geom2="limb6_geom"/>
+    <pair geom1="limb0_geom" geom2="limb7_geom"/>
+    <pair geom1="limb0_geom" geom2="limb8_geom"/>
+    <pair geom1="limb0_geom" geom2="limb9_geom"/>
+    <pair geom1="limb0_geom" geom2="limb10_geom"/>
+  </contact>
+</mujoco>

@@ -1,21 +1,21 @@
-16:23:47  INFO   ================================================================
-16:23:47  INFO   Learnability-driven morphology evolution
-16:23:47  INFO     population=4  generations=2  metric=auc  eval_seeds=1
-16:23:47  INFO     inner: algo=ppo  lifetime_steps=1500  eval_every=500  horizon=120
-16:23:47  INFO     workers=12  seed=0  out=experiments/smoke
-16:23:47  INFO   ================================================================
-16:23:47  INFO   gen 0: evaluating 4/4 individuals (12 workers)
-16:23:48  DEBUG    id=0    fitness=   -9.764 limbs= 2 depth=2 metrics={'auc': -9.263591411875971, 'final': -9.224591565403058, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 1, 'complexity_penalty': 0.5}
-16:23:48  DEBUG    id=1    fitness=  -13.753 limbs=10 depth=4 metrics={'auc': -9.253064988019275, 'final': -8.039043023930882, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 9, 'complexity_penalty': 4.5}
-16:23:48  DEBUG    id=2    fitness=  -11.212 limbs= 3 depth=3 metrics={'auc': -10.212454206269593, 'final': -9.997227597585008, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 2, 'complexity_penalty': 1.0}
-16:23:48  DEBUG    id=3    fitness=  -13.588 limbs= 9 depth=5 metrics={'auc': -9.588402769300204, 'final': -9.663882736216243, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 8, 'complexity_penalty': 4.0}
-16:23:48  INFO   gen 0 done | best -9.764 (id=0, 2 limbs) | mean -12.079 | worst -13.753 | invalid 0 | 1.4s
-16:23:48  INFO     ~0.0 min/gen, est. 0.0 min remaining
-16:23:48  INFO   gen 1: evaluating 3/4 individuals (12 workers)
-16:23:49  DEBUG    id=4    fitness=   -9.832 limbs= 2 depth=2 metrics={'auc': -9.332077783147431, 'final': -9.111480995786899, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 1, 'complexity_penalty': 0.5}
-16:23:49  DEBUG    id=5    fitness=  -10.709 limbs= 3 depth=3 metrics={'auc': -9.709065030671693, 'final': -9.736502445373102, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 2, 'complexity_penalty': 1.0}
-16:23:49  DEBUG    id=6    fitness=   -9.644 limbs= 2 depth=2 metrics={'auc': -9.144102014563973, 'final': -9.059600663785238, 'steps_to_threshold': 1500.0, 'reached_threshold': 0.0, 'num_actuators': 1, 'complexity_penalty': 0.5}
-16:23:49  INFO   gen 1 done | best -9.644 (id=6, 2 limbs) | mean -9.987 | worst -10.709 | invalid 0 | 0.4s
-16:23:49  INFO   ================================================================
-16:23:49  INFO   Finished 2 generations in 0.0 min. Best fitness -9.644 (2 limbs).
-16:23:49  INFO   Artifacts: run.log, generation_stats.csv, history.json, and per generation gen*_best.xml + gen*_best_genome.pkl + gen*_best_policy.zip in experiments/smoke
+22:10:08  INFO   ================================================================
+22:10:08  INFO   Learnability-driven morphology evolution
+22:10:08  INFO     population=4  generations=2  metric=auc  eval_seeds=1
+22:10:08  INFO     inner: algo=ppo  lifetime_steps=1500  eval_every=500  horizon=120
+22:10:08  INFO     workers=12  seed=0  out=experiments/smoke
+22:10:08  INFO   ================================================================
+22:10:08  INFO   gen 0: evaluating 4/4 individuals (12 workers)
+22:10:10  DEBUG    id=0    fitness=    1.524 limbs= 2 depth=2 metrics={'auc': 1.5240987021839956, 'final': -2.4658293653638412, 'steps_to_threshold': 500.0, 'reached_threshold': 1.0, 'num_actuators': 1, 'complexity_penalty': 0.0}
+22:10:10  DEBUG    id=1    fitness=    2.801 limbs=12 depth=3 metrics={'auc': 2.801056538309808, 'final': -5.820197094461868, 'steps_to_threshold': 500.0, 'reached_threshold': 1.0, 'num_actuators': 11, 'complexity_penalty': 0.0}
+22:10:10  DEBUG    id=2    fitness=    0.391 limbs= 4 depth=3 metrics={'auc': 0.39076133696300697, 'final': -3.036329531567181, 'steps_to_threshold': 1500.0, 'reached_threshold': 1.0, 'num_actuators': 3, 'complexity_penalty': 0.0}
+22:10:10  DEBUG    id=3    fitness=    0.735 limbs= 6 depth=3 metrics={'auc': 0.7354970041333955, 'final': -2.830345671858774, 'steps_to_threshold': 1000.0, 'reached_threshold': 1.0, 'num_actuators': 5, 'complexity_penalty': 0.0}
+22:10:10  INFO   gen 0 done | best 2.801 (id=1, 12 limbs) | mean 1.363 | worst 0.391 | invalid 0 | 1.6s
+22:10:10  INFO     ~0.0 min/gen, est. 0.0 min remaining
+22:10:10  INFO   gen 1: evaluating 3/4 individuals (12 workers)
+22:10:10  DEBUG    id=4    fitness=    0.282 limbs=12 depth=3 metrics={'auc': 0.28177554004577277, 'final': -12.911041984725102, 'steps_to_threshold': 500.0, 'reached_threshold': 1.0, 'num_actuators': 11, 'complexity_penalty': 0.0}
+22:10:10  DEBUG    id=5    fitness=    0.922 limbs= 3 depth=2 metrics={'auc': 0.9220590884379821, 'final': -3.413941718525249, 'steps_to_threshold': 1000.0, 'reached_threshold': 1.0, 'num_actuators': 2, 'complexity_penalty': 0.0}
+22:10:10  DEBUG    id=6    fitness=    0.177 limbs= 6 depth=3 metrics={'auc': 0.17710627719717384, 'final': -4.075440412381983, 'steps_to_threshold': 1000.0, 'reached_threshold': 1.0, 'num_actuators': 5, 'complexity_penalty': 0.0}
+22:10:10  INFO   gen 1 done | best 2.801 (id=1, 12 limbs) | mean 1.045 | worst 0.177 | invalid 0 | 0.5s
+22:10:11  INFO   ================================================================
+22:10:11  INFO   Finished 2 generations in 0.0 min. Best fitness 2.801 (12 limbs).
+22:10:11  INFO   Artifacts: run.log, generation_stats.csv, history.json, and per generation gen*_best.xml + gen*_best_genome.pkl + gen*_best_policy.zip in experiments/smoke

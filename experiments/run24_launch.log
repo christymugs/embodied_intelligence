@@ -1,0 +1,72 @@
+02:44:25  INFO   ================================================================
+02:44:25  INFO   Learnability-driven morphology evolution
+02:44:25  INFO     population=20  generations=20  metric=auc  eval_seeds=3
+02:44:25  INFO     inner: algo=ppo  lifetime_steps=500000  eval_every=5000  horizon=2500
+02:44:25  INFO     workers=8  seed=0  out=experiments/run24
+02:44:25  INFO   ================================================================
+02:44:25  INFO   gen 0: evaluating 20/20 individuals (8 workers)
+Evolving for learnability (metric=auc) -> experiments/run24
+03:06:09  INFO   gen 0 done | best 2.626 (id=0, 2 limbs) | mean -4.658 | worst -12.418 | invalid 0 | 1304.2s
+03:06:09  INFO     ~21.7 min/gen, est. 413.0 min remaining
+03:06:09  INFO   gen 1: evaluating 18/20 individuals (8 workers)
+03:21:13  INFO   gen 1 done | best 2.626 (id=0, 2 limbs) | mean -2.160 | worst -6.511 | invalid 4 | 903.5s
+03:21:13  INFO     ~18.4 min/gen, est. 331.2 min remaining
+03:21:13  INFO   gen 2: evaluating 18/20 individuals (8 workers)
+03:43:31  INFO   gen 2 done | best 2.626 (id=0, 2 limbs) | mean -1.674 | worst -4.701 | invalid 0 | 1337.8s
+03:43:31  INFO     ~19.7 min/gen, est. 334.9 min remaining
+03:43:31  INFO   gen 3: evaluating 18/20 individuals (8 workers)
+04:03:51  INFO   gen 3 done | best 2.626 (id=0, 2 limbs) | mean -0.512 | worst -3.614 | invalid 1 | 1220.4s
+04:03:51  INFO     ~19.9 min/gen, est. 317.7 min remaining
+04:03:51  INFO   gen 4: evaluating 18/20 individuals (8 workers)
+04:17:16  INFO   gen 4 done | best 2.626 (id=0, 2 limbs) | mean 0.026 | worst -2.480 | invalid 2 | 805.4s
+04:17:16  INFO     ~18.6 min/gen, est. 278.6 min remaining
+04:17:16  INFO   gen 5: evaluating 18/20 individuals (8 workers)
+04:35:53  INFO   gen 5 done | best 2.883 (id=106, 2 limbs) | mean 0.696 | worst -2.373 | invalid 0 | 1116.3s
+04:35:53  INFO     ~18.6 min/gen, est. 260.1 min remaining
+04:35:53  INFO   gen 6: evaluating 18/20 individuals (8 workers)
+04:48:03  INFO   gen 6 done | best 3.279 (id=115, 2 limbs) | mean 1.283 | worst -1.106 | invalid 3 | 730.3s
+04:48:03  INFO     ~17.7 min/gen, est. 229.6 min remaining
+04:48:03  INFO   gen 7: evaluating 18/20 individuals (8 workers)
+05:00:04  INFO   gen 7 done | best 3.410 (id=134, 2 limbs) | mean 1.471 | worst -2.126 | invalid 5 | 720.6s
+05:00:04  INFO     ~17.0 min/gen, est. 203.5 min remaining
+05:00:04  INFO   gen 8: evaluating 18/20 individuals (8 workers)
+05:11:59  INFO   gen 8 done | best 3.410 (id=134, 2 limbs) | mean 1.710 | worst -1.715 | invalid 2 | 715.4s
+05:11:59  INFO     ~16.4 min/gen, est. 180.4 min remaining
+05:11:59  INFO   gen 9: evaluating 18/20 individuals (8 workers)
+05:23:52  INFO   gen 9 done | best 3.410 (id=134, 2 limbs) | mean 1.734 | worst -1.207 | invalid 5 | 713.0s
+05:23:52  INFO     ~15.9 min/gen, est. 159.4 min remaining
+05:23:52  INFO   gen 10: evaluating 18/20 individuals (8 workers)
+05:35:59  INFO   gen 10 done | best 3.410 (id=134, 2 limbs) | mean 1.566 | worst -1.521 | invalid 3 | 727.0s
+05:35:59  INFO     ~15.6 min/gen, est. 140.4 min remaining
+05:35:59  INFO   gen 11: evaluating 18/20 individuals (8 workers)
+05:48:01  INFO   gen 11 done | best 3.637 (id=209, 2 limbs) | mean 1.678 | worst -2.421 | invalid 2 | 721.8s
+05:48:01  INFO     ~15.3 min/gen, est. 122.4 min remaining
+05:48:01  INFO   gen 12: evaluating 18/20 individuals (8 workers)
+06:00:09  INFO   gen 12 done | best 3.637 (id=209, 2 limbs) | mean 0.628 | worst -2.523 | invalid 3 | 727.8s
+06:00:09  INFO     ~15.1 min/gen, est. 105.4 min remaining
+06:00:09  INFO   gen 13: evaluating 18/20 individuals (8 workers)
+06:12:22  INFO   gen 13 done | best 3.637 (id=237, 2 limbs) | mean 0.831 | worst -2.309 | invalid 4 | 733.6s
+06:12:22  INFO     ~14.9 min/gen, est. 89.1 min remaining
+06:12:22  INFO   gen 14: evaluating 18/20 individuals (8 workers)
+06:24:32  INFO   gen 14 done | best 3.637 (id=237, 2 limbs) | mean 0.150 | worst -3.759 | invalid 4 | 729.7s
+06:24:32  INFO     ~14.7 min/gen, est. 73.4 min remaining
+06:24:32  INFO   gen 15: evaluating 18/20 individuals (8 workers)
+06:41:27  INFO   gen 15 done | best 3.637 (id=237, 2 limbs) | mean 0.479 | worst -3.809 | invalid 1 | 1014.7s
+06:41:27  INFO     ~14.8 min/gen, est. 59.3 min remaining
+06:41:27  INFO   gen 16: evaluating 18/20 individuals (8 workers)
+06:53:27  INFO   gen 16 done | best 3.637 (id=237, 2 limbs) | mean 0.945 | worst -2.230 | invalid 2 | 720.8s
+06:53:27  INFO     ~14.6 min/gen, est. 43.9 min remaining
+06:53:27  INFO   gen 17: evaluating 18/20 individuals (8 workers)
+07:10:31  INFO   gen 17 done | best 3.637 (id=237, 2 limbs) | mean 0.810 | worst -2.512 | invalid 1 | 1023.4s
+07:10:31  INFO     ~14.8 min/gen, est. 29.6 min remaining
+07:10:31  INFO   gen 18: evaluating 18/20 individuals (8 workers)
+07:22:30  INFO   gen 18 done | best 3.637 (id=237, 2 limbs) | mean 1.852 | worst -1.898 | invalid 2 | 718.7s
+07:22:30  INFO     ~14.6 min/gen, est. 14.6 min remaining
+07:22:30  INFO   gen 19: evaluating 18/20 individuals (8 workers)
+10:35:10  INFO   gen 19 done | best 3.658 (id=361, 2 limbs) | mean 1.666 | worst -3.419 | invalid 2 | 11560.7s
+10:35:11  INFO   ================================================================
+10:35:11  INFO   Finished 20 generations in 470.8 min. Best fitness 3.658 (2 limbs).
+10:35:11  INFO   Artifacts: run.log, generation_stats.csv, history.json, and per generation gen*_best.xml + gen*_best_genome.pkl + gen*_best_policy.zip in experiments/run24
+
+Best body: 2 limbs, depth 2, fitness 3.658
+Artifacts in experiments/run24/  (per-gen best XML + history.json)

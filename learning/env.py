@@ -289,51 +289,50 @@ class MorphologyLocomotionEnv(gym.Env):
     def step(self, action: np.ndarray):
         x_before = float(self.data.qpos[0])
         self.data.ctrl[:] = self._map_action(action)
-        # Torque-speed limit: scale each actuator's static force cap down
-        # linearly toward 0 as its joint's current speed approaches
-        # max_joint_speed, like a real DC motor's torque-speed line. Computed
-        # once per env step (from the speed at the start of it) rather than
-        # every physics substep, as a pragmatic cost/accuracy tradeoff.
+
+        # Reduce available torque as joint speed increases.
         joint_speed = np.abs(self.data.qvel[self._actuator_dof])
-        speed_frac = np.clip(1.0 - joint_speed / self.task.max_joint_speed, 0.0, 1.0)
-        self.model.actuator_forcerange[:, 0] = self._static_forcerange[:, 0] * speed_frac
-        self.model.actuator_forcerange[:, 1] = self._static_forcerange[:, 1] * speed_frac
+        speed_frac = np.clip(
+            1.0 - joint_speed / self.task.max_joint_speed, 0.0, 1.0
+        )
+        self.model.actuator_forcerange[:, 0] = (
+            self._static_forcerange[:, 0] * speed_frac
+        )
+        self.model.actuator_forcerange[:, 1] = (
+            self._static_forcerange[:, 1] * speed_frac
+        )
+
         for _ in range(self.task.frame_skip):
             mujoco.mj_step(self.model, self.data)
+
         x_after = float(self.data.qpos[0])
 
         dt = self.model.opt.timestep * self.task.frame_skip
         forward = (x_after - x_before) / dt
-        # Forward reward is credited in proportion to how upright the body
-        # currently is (root height as a fraction of its own longest-limb-
-        # chain reach, self._stand_ref_z -- see genome.max_reach()). Without
-        # this, "cover distance" and "stay upright" are entirely independent,
-        # so a body that collapses onto a stable, low sprawl (cheap to keep
-        # "healthy" -- height_reward_weight above only guards against SINKING
-        # below wherever it already settled, not against never rising in the
-        # first place) earns full forward credit for creeping along on the
-        # ground. Confirmed exactly this on experiments/run25's champion: it
-        # flattened out within the first ~5m of a 43m walk and never rose
-        # again for the rest of the episode. Scaling forward reward directly,
-        # rather than adding a separate standing bonus, avoids opening a new
-        # "stand still and collect reward" exploit (see healthy_reward's
-        # comment above) -- standing upright without moving still earns zero
-        # from this term, same as before. Scales with the body's OWN
-        # geometry, not a universal height, so a genuinely short-legged
-        # design isn't penalized for being short -- only for being lower
-        # than ITS OWN reach, same gait-agnostic principle as
-        # height_reward_weight.
-        stand_frac = np.clip(self.data.qpos[2] / self._stand_ref_z, 0.0, 1.0)
-        forward_reward = self.task.forward_reward_weight * forward * stand_frac
-        ctrl_cost = self.task.ctrl_cost_weight * float(np.mean(np.square(action)))
-        action_rate_cost = self.task.action_rate_weight * float(np.mean(np.square(action - self._prev_action)))
+
+        # Forward progress is reduced when the body is not upright.
+        stand_frac = np.clip(
+            self.data.qpos[2] / self._stand_ref_z, 0.0, 1.0
+        )
+        forward_reward = (
+            self.task.forward_reward_weight * forward * stand_frac
+        )
+
+        ctrl_cost = self.task.ctrl_cost_weight * float(
+            np.mean(np.square(action))
+        )
+        action_rate_cost = self.task.action_rate_weight * float(
+            np.mean(np.square(action - self._prev_action))
+        )
         self._prev_action = np.asarray(action, dtype=np.float32).copy()
-        # Only penalizes dropping BELOW the body's own settled height, never being
-        # above it, so this doesn't bias tall-standing over a genuinely low crawl --
-        # it targets "progressively sinking during a fall" specifically.
+
+        # Penalize the body for dropping below its own settled height.
         height_frac = self.data.qpos[2] / max(self._settled_z, 1e-6)
         height_deficit = max(0.0, 1.0 - height_frac)
-        height_penalty = -self.task.height_reward_weight * height_deficit ** 2
+        height_penalty = (
+            -self.task.height_reward_weight * height_deficit ** 2
+        )
+
         reward = (
             forward_reward
             - ctrl_cost
@@ -345,19 +344,26 @@ class MorphologyLocomotionEnv(gym.Env):
 
         self._step_count += 1
         terminated = False
+
         if self.task.terminate_on_fall and self.data.qpos[2] < self._healthy_z:
             terminated = True
-            # Claw back a fraction of THIS episode's own banked reward -- makes a
-            # fall unprofitable regardless of how large the lunge that preceded it
-            # was, instead of competing against a fixed penalty that has to be
-            # re-tuned every time a faster/bigger lunge is discovered.
-            fall_penalty = self.task.fall_penalty_frac * max(0.0, self._episode_reward)
+
+            # Forfeit the reward already collected if the robot falls.
+            fall_penalty = (
+                self.task.fall_penalty_frac
+                * max(0.0, self._episode_reward)
+            )
             reward -= fall_penalty
             self._episode_reward -= fall_penalty
-            # Immune to the clawback above -- see fall_distance_bonus_weight.
-            distance_bonus = self.task.fall_distance_bonus_weight * max(0.0, x_after)
+
+            # Keep distance information after a fall so failed attempts
+            # with different distances can still be distinguished.
+            distance_bonus = (
+                self.task.fall_distance_bonus_weight * max(0.0, x_after)
+            )
             reward += distance_bonus
             self._episode_reward += distance_bonus
+
         truncated = self._step_count >= self.task.horizon
 
         obs = self._get_obs()
